@@ -1,4 +1,6 @@
-# Dataset Overview
+# Sales Data Analysis
+
+## Dataset Overview
 
 - **Rows:** 244
 
@@ -6,7 +8,7 @@
 
 - There is no missing values in dataset
 
-# Spending Behaviour
+## Spending Behaviour
 
 - **Average Bill:** 19.79
 
@@ -14,7 +16,7 @@
 
 - **Lowest Bill:** 3.07
 
-# Day-wise Sales Analysis
+## Day-wise Sales Analysis
 
 - Highest Average Sales is on **Sun**
 
@@ -22,7 +24,7 @@
 
 ![chart](images/average_sales_by_days.svg)
 
-# Meal Time Analysis
+## Meal Time Analysis
 
 - **Dinner** time have higher average spending
 
@@ -36,7 +38,7 @@
 
 ![chart](images/meal_times_total_sales.svg)
 
-# Customer Behavior
+## Customer Behavior
 
 ### Smoker VS Non-Smoker:
 

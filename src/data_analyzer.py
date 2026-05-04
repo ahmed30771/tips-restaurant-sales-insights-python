@@ -38,7 +38,8 @@ class DataAnalyzer:
         rows, cols = self.df.shape
 
         # Add text in markdown file
-        self.md_f.write("# Dataset Overview\n\n")
+        self.md_f.write("# Sales Data Analysis\n\n")
+        self.md_f.write("## Dataset Overview\n\n")
         self.md_f.write(f"- **Rows:** {rows}\n\n")
         self.md_f.write(f"- **Columns:** {cols}\n\n")
 
@@ -65,7 +66,7 @@ class DataAnalyzer:
         low_bill = round(self.df["total_bill"].min(), 2)
 
         # Add text in markdown file
-        self.md_f.write("# Spending Behaviour\n\n")
+        self.md_f.write("## Spending Behaviour\n\n")
         self.md_f.write(f"- **Average Bill:** {avg_bill}\n\n")
         self.md_f.write(f"- **Highest Bill:** {high_bill}\n\n")
         self.md_f.write(f"- **Lowest Bill:** {low_bill}\n\n")
@@ -81,7 +82,7 @@ class DataAnalyzer:
         days_avg_sale = days_avg_sale.round(2)
         
         # Add text in markdown file
-        self.md_f.write("# Day-wise Sales Analysis\n\n")
+        self.md_f.write("## Day-wise Sales Analysis\n\n")
         self.md_f.write(f"- Highest Average Sales is on **{days_avg_sale["day"].iloc[0]}**\n\n")
         self.md_f.write(f"- Lowest Average Sales is on **{days_avg_sale["day"].iloc[-1]}**\n\n")
 
@@ -109,7 +110,7 @@ class DataAnalyzer:
         meal_time_avg.index = meal_time_avg.index + 1
 
         # Add text in markdown file
-        self.md_f.write("# Meal Time Analysis\n\n")
+        self.md_f.write("## Meal Time Analysis\n\n")
         self.md_f.write(f"- **{meal_time_avg["time"].iloc[0]}** time have higher average spending\n\n")
         self.md_f.write(f"- **{meal_time_avg["time"].iloc[1]}** time have lower average spending\n\n")
 
@@ -179,7 +180,7 @@ class DataAnalyzer:
             msg = "No difference between total spending of Non-Smokers and Smokers spending."
 
         # Add text in markdown file
-        self.md_f.write("# Customer Behavior\n\n")
+        self.md_f.write("## Customer Behavior\n\n")
         self.md_f.write("### Smoker VS Non-Smoker:\n\n")
         self.md_f.write(f"- {msg}\n\n")
         # Add chart in markdown file
@@ -267,9 +268,8 @@ def analyze_data(md_path: str, filepath: str):
     filepath: str
         File path of CSV Data file
     """
-    md_f = open(os.path.abspath(md_path), "w")
-    print(type(md_f))
-    print(md_f)
+    md_f = open(os.path.abspath(md_path), "w", encoding="UTF-8")
+
     DA = DataAnalyzer(filepath, md_f)
     DA.data_overview()
     DA.spending_behavior_analysis()
